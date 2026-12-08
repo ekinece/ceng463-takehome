@@ -1,0 +1,12 @@
+\begin{tabular}{llrrrrrrr}
+\toprule
+model & best\_params & cv\_RMSE\_C & cv\_RMSE\_sd & train\_RMSE\_C & val\_MAE\_C & val\_RMSE\_C & val\_R2 & fit\_s \\
+\midrule
+Dummy (mean) & \{\} & 0.497 & 0.047 & 0.498 & 0.315 & 0.461 & -0.001 & 0.073 \\
+OLS & \{\} & 0.257 & 0.023 & 0.234 & 0.206 & 0.258 & 0.686 & 0.054 \\
+Ridge & \{'alpha': np.float64(17.78279)\} & 0.251 & 0.020 & 0.238 & 0.203 & 0.253 & 0.698 & 5.313 \\
+Lasso & \{'alpha': np.float64(0.00316)\} & 0.249 & 0.019 & 0.240 & 0.203 & 0.255 & 0.693 & 0.337 \\
+Decision tree & \{'max\_depth': 3, 'min\_samples\_leaf': 5\} & 0.257 & 0.019 & 0.228 & 0.194 & 0.252 & 0.700 & 0.427 \\
+Random forest & \{'max\_features': 0.5, 'min\_samples\_leaf': 3\} & 0.241 & 0.013 & 0.126 & 0.182 & 0.233 & 0.744 & 4.936 \\
+\bottomrule
+\end{tabular}

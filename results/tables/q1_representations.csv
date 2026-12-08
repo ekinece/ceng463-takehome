@@ -1,0 +1,4 @@
+representation,used_by,n_features_out,val_rows_with_unseen_category
+dense (one-hot + scaled),"Logistic Regression, k-NN, Gaussian NB",251,0
+discretised one-hot,Bernoulli NB,283,0
+"tree (ordinal codes, unscaled)","DT, RF, AdaBoost, GB",186,0

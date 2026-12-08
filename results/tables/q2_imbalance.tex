@@ -1,0 +1,19 @@
+\begin{tabular}{llrrrrrrr}
+\toprule
+model & imbalance & cv\_macro\_f1 & cv\_recall\_died & val\_accuracy & val\_macro\_f1 & val\_recall\_died & val\_FN & val\_FP \\
+\midrule
+Majority dummy & none & 0.457 & 0.000 & 0.841 & 0.457 & 0.000 & 54 & 0 \\
+Logistic Regression & none & 0.765 & 0.492 & 0.897 & 0.782 & 0.537 & 25 & 10 \\
+Logistic Regression & class weights / equal priors & 0.754 & 0.712 & 0.841 & 0.755 & 0.778 & 12 & 42 \\
+Logistic Regression & random oversampling (train folds only) & 0.749 & 0.675 & 0.856 & 0.774 & 0.796 & 11 & 38 \\
+Gaussian NB & none & 0.760 & 0.571 & 0.847 & 0.726 & 0.574 & 23 & 29 \\
+Gaussian NB & class weights / equal priors & 0.762 & 0.590 & 0.853 & 0.725 & 0.537 & 25 & 25 \\
+Gaussian NB & random oversampling (train folds only) & 0.757 & 0.571 & 0.856 & 0.736 & 0.574 & 23 & 26 \\
+Bernoulli NB & none & 0.785 & 0.644 & 0.847 & 0.733 & 0.611 & 21 & 31 \\
+Bernoulli NB & class weights / equal priors & 0.772 & 0.663 & 0.838 & 0.730 & 0.648 & 19 & 36 \\
+Bernoulli NB & random oversampling (train folds only) & 0.763 & 0.687 & 0.824 & 0.715 & 0.648 & 19 & 41 \\
+k-NN & none & 0.656 & 0.320 & 0.826 & 0.645 & 0.352 & 35 & 24 \\
+k-NN & random oversampling (train folds only) & 0.721 & 0.541 & 0.832 & 0.698 & 0.519 & 26 & 31 \\
+Logistic Regression & threshold moving (t=0.28, tuned on OOF train) & 0.772 & 0.656 & 0.879 & 0.794 & 0.741 & 14 & 27 \\
+\bottomrule
+\end{tabular}

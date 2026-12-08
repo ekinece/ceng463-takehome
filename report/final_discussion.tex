@@ -1,0 +1,31 @@
+\paragraph{Selected model and test result.}
+The frozen rule selected \textbf{logistic regression} (L2 penalty, $C\approx0.32$, no class weighting, threshold 0.5,
+admission-time inputs with missing-value indicators). On the untouched test split it reaches accuracy 0.909, Macro-F1
+0.814 (95\% bootstrap interval 0.750--0.870), ROC-AUC 0.906 and PR-AUC 0.747, and it detects 33 of 54 deaths with 10
+false alarms. These values are close to the validation values (Macro-F1 0.782, ROC-AUC 0.909), so the development
+estimates were not noticeably optimistic. The test results were not used to change anything.
+
+\paragraph{All candidates on the test split.}
+Every frozen candidate was scored once, and the test ranking is similar to the validation ranking. AdaBoost (0.810)
+and logistic regression (0.814) have the highest Macro-F1, followed by gradient boosting (0.778); the single tree has
+the lowest (0.711). Gradient boosting, trained with balanced weights, has the highest recall of deaths (0.778) but
+produces 35 false alarms; this is the threshold trade-off of Table~\ref{tab:imb}, not better discrimination. The
+Macro-F1 intervals of the top four models overlap. Selecting by validation Macro-F1 alone (AdaBoost) would have given
+a test Macro-F1 of 0.810 instead of 0.814, so the multi-criteria choice did not reduce test performance, while it
+added robustness to missing data, interpretability and simplicity. Refitting the frozen configurations on the training
+and validation data together (Table~\ref{tab:finalrefit}) changes the scores by up to 0.02 in either direction
+(logistic regression 0.794, AdaBoost 0.815), which shows that differences of this size are within the variability
+caused by the choice of training data.
+
+\paragraph{Clinical interpretation.} At the default threshold, the selected model misses 21 of the 54 deaths, most of
+them from sudden or mechanical causes that are difficult to detect at admission (Section~\ref{sec:erroranalysis}). For
+use as a triage aid, the threshold should be lowered (for example, to the out-of-fold value 0.28 of
+Table~\ref{tab:imb}), which exchanges precision for recall, and the model should be validated again on recent data
+from another hospital.
+
+\paragraph{Regression test result (Q3).} All regularised and tree models are within 0.006\,$^\circ$C of one another on the
+test split (RMSE 0.286--0.292\,$^\circ$C, $R^2$ 0.751--0.761). The random forest's advantage on validation (0.233
+versus 0.253) does not appear on the test split. Test RMSE is larger than validation RMSE, but $R^2$ is \emph{higher},
+because the test split contains a wider spread of temperatures (dummy RMSE 0.585 versus 0.461 on validation).
+Absolute errors therefore have to be read together with the spread of the target in the sample on which they were
+measured.

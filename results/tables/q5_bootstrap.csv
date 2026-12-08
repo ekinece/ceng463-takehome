@@ -1,0 +1,5 @@
+A,B,source,metric,observed_diff,ci_low,ci_high,share_diff_gt_0,B_valid,sampling_unit,B_requested
+AdaBoost,Logistic Regression,validation (n=340),Macro-F1,0.005638321169312066,-0.036242127929275274,0.04995522217147492,0.5986,5000,"patient (row), resampled with replacement, same indices for A and B",5000
+AdaBoost,Logistic Regression,validation (n=340),ROC-AUC,-0.021367521367521403,-0.04879334787643638,0.0041455723096348145,0.0542,5000,"patient (row), resampled with replacement, same indices for A and B",5000
+AdaBoost,Logistic Regression,OOF train (n=1020),Macro-F1,0.026797368580986802,-0.0042465820014288965,0.059435417109820796,0.9514,5000,"patient (row), resampled with replacement, same indices for A and B",5000
+AdaBoost,Logistic Regression,OOF train (n=1020),ROC-AUC,-0.0005870099004230411,-0.018386382605133367,0.017259795336202546,0.4664,5000,"patient (row), resampled with replacement, same indices for A and B",5000

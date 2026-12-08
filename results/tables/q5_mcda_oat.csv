@@ -1,0 +1,36 @@
+criterion,factor,winner,runner_up,margin
+performance,0.0,Logistic Regression,Decision Tree,0.26686062176610037
+performance,0.5,Logistic Regression,Random Forest,0.2685555313467105
+performance,2.0,Logistic Regression,AdaBoost,0.1556974145526151
+performance,3.0,Logistic Regression,AdaBoost,0.10235391157108331
+robustness,0.0,Logistic Regression,Bernoulli NB,0.1546377390665884
+robustness,0.5,Logistic Regression,Random Forest,0.24104422853179985
+robustness,2.0,Logistic Regression,Gradient Boosting,0.20993044698229968
+robustness,3.0,Logistic Regression,Gradient Boosting,0.18149398674139783
+stability,0.0,Logistic Regression,AdaBoost,0.295058020750846
+stability,0.5,Logistic Regression,AdaBoost,0.2694387306826215
+stability,2.0,Logistic Regression,Random Forest,0.15371526330684193
+stability,3.0,Logistic Regression,Random Forest,0.09034567354532597
+interpretability,0.0,Logistic Regression,Gradient Boosting,0.11734293096419135
+interpretability,0.5,Logistic Regression,Random Forest,0.18757704975206546
+interpretability,2.0,Logistic Regression,Random Forest,0.29761632262666116
+interpretability,3.0,Logistic Regression,Bernoulli NB,0.3067001471179005
+train_cost,0.0,Logistic Regression,Random Forest,0.19024272031631484
+train_cost,0.5,Logistic Regression,Random Forest,0.21050736170315876
+train_cost,2.0,Logistic Regression,Random Forest,0.2655113883245922
+train_cost,3.0,Logistic Regression,Random Forest,0.2980137676918029
+inference_cost,0.0,Logistic Regression,Random Forest,0.22059128211265633
+inference_cost,0.5,Logistic Regression,Random Forest,0.22529255847573537
+inference_cost,2.0,Logistic Regression,Gradient Boosting,0.23335725355038717
+inference_cost,3.0,Logistic Regression,Gradient Boosting,0.21846249194204626
+simplicity,0.0,Logistic Regression,AdaBoost,0.1626459662457994
+simplicity,0.5,Logistic Regression,AdaBoost,0.2067172311802309
+simplicity,2.0,Logistic Regression,Random Forest,0.26947767062484296
+simplicity,3.0,Logistic Regression,Random Forest,0.30257675362832814
+performance,inf,AdaBoost,Gradient Boosting,0.08366515825220877
+robustness,inf,Logistic Regression,Gradient Boosting,0.010875225295985613
+stability,inf,Random Forest,Gradient Boosting,0.215222069500421
+interpretability,inf,Logistic Regression,Bernoulli NB,0.25
+train_cost,inf,Decision Tree,Logistic Regression,0.019436265596773805
+inference_cost,inf,Decision Tree,Gradient Boosting,0.039419831033260966
+simplicity,inf,Logistic Regression,Bernoulli NB,0.33333333333333337

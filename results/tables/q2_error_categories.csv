@@ -1,0 +1,8 @@
+error,category,n
+FN (missed death),missing-data driven,1
+FN (missed death),progressive failure under-weighted,10
+FN (missed death),"sudden/mechanical death (rupture, embolism, asystole, VF) - few admission signs",14
+FP (false alarm),diffuse weak evidence,1
+FP (false alarm),missing-data driven,4
+FP (false alarm),old age + comorbid history,2
+FP (false alarm),severe presentation (shock / pulmonary oedema) but survived,3

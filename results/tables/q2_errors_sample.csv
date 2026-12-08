@@ -1,0 +1,13 @@
+ID,error,p_died,cause_LET_IS,AGE,n_missing,category,top3_contributions
+1530,FN (missed death),0.03804882929767971,4,67.0,3,progressive failure under-weighted,L_BLOOD (+0.91); ZSN_A_0.0 (-0.84); lat_im_0.0 (-0.76)
+1430,FN (missed death),0.03992956821928886,7,56.0,0,"sudden/mechanical death (rupture, embolism, asystole, VF) - few admission signs",ZSN_A_0.0 (-0.84); NITR_S (+0.74); ant_im_1.0 (-0.69)
+1497,FN (missed death),0.04879773314822135,6,63.0,3,"sudden/mechanical death (rupture, embolism, asystole, VF) - few admission signs",ZSN_A_0.0 (-0.84); lat_im_0.0 (-0.76); ASP_S_n (-0.62)
+1631,FN (missed death),0.05795253259862213,6,51.0,1,"sudden/mechanical death (rupture, embolism, asystole, VF) - few admission signs",ZSN_A_0.0 (-0.84); lat_im_0.0 (-0.76); ASP_S_n (-0.62)
+1691,FN (missed death),0.05809539557283914,3,77.0,11,"sudden/mechanical death (rupture, embolism, asystole, VF) - few admission signs",ZSN_A_0.0 (-0.84); lat_im_0.0 (-0.76); NA_KB (-0.62)
+1665,FN (missed death),0.06608010064631295,1,78.0,5,progressive failure under-weighted,ZSN_A_0.0 (-0.84); lat_im_0.0 (-0.76); ASP_S_n (-0.62)
+501,FP (false alarm),0.9749098054025285,0,75.0,0,severe presentation (shock / pulmonary oedema) but survived,K_BLOOD (+0.68); ASP_S_n (-0.62); ANT_CA_S_n (-0.54)
+1418,FP (false alarm),0.9119866251110792,0,80.0,8,missing-data driven,AGE (+0.63); ASP_S_n (-0.62); inf_im_-1.0 (+0.53)
+1354,FP (false alarm),0.865474761477789,0,73.0,10,missing-data driven,ZSN_A_-1.0 (+0.97); NITR_S (+0.74); ant_im_1.0 (-0.69)
+602,FP (false alarm),0.6101552228979723,0,56.0,6,severe presentation (shock / pulmonary oedema) but survived,L_BLOOD (+1.07); ant_im_4.0 (+0.87); ZSN_A_0.0 (-0.84)
+1298,FP (false alarm),0.6053087613557828,0,69.0,9,severe presentation (shock / pulmonary oedema) but survived,missingindicator_L_BLOOD (+0.94); missingindicator_ROE (+0.65); ASP_S_n (-0.62)
+1122,FP (false alarm),0.5989585764939585,0,72.0,5,old age + comorbid history,ant_im_4.0 (+0.87); ZSN_A_0.0 (-0.84); NITR_S (+0.74)

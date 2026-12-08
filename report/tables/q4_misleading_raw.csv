@@ -1,0 +1,6 @@
+case,feature,builtin_importance,builtin_rank_of_188,perm_auc_drop_train,perm_auc_drop_val,individual_drops,corr_on_train
+pure-noise feature (RF),NOISE_continuous,0.00887592134926558,29.0,0.0012062337587962712,0.0018237934904602904,,
+pure-noise feature (RF),NOISE_binary,0.0008761910710042973,97.0,0.00047819830912518844,-3.021669688324513e-05,,
+correlated group (RF): individual vs joint permutation,S_AD_ORIT + D_AD_ORIT,,,,0.05481308814642151,"S_AD_ORIT: 0.0142, D_AD_ORIT: 0.0062",0.8623056850631253
+correlated group (RF): individual vs joint permutation,K_BLOOD + GIPO_K,,,,-0.0007403090736423608,"K_BLOOD: -0.0006, GIPO_K: -0.0007",-0.7079676357837023
+correlated group (RF): individual vs joint permutation,ALT_BLOOD + AST_BLOOD,,,,0.0009388759388759567,"ALT_BLOOD: -0.0005, AST_BLOOD: 0.0010",0.4794878403182523

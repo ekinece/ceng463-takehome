@@ -1,0 +1,34 @@
+% Experimental-protocol diagram (Q1e). Included from main.tex.
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=3pt,
+              minimum height=9mm, text width=38mm, fill=#1},
+  box/.default=white,
+  arr/.style={-{Stealth[length=2mm]}, thick, color=black!65},
+  lab/.style={font=\tiny\itshape, text=black!60, align=center}
+]
+\def\cA{0} \def\cB{4.8} \def\cC{9.6}
+\node[box=black!5] (raw)   at (\cB, 0)    {Raw data: UCI \#579, 1{,}700 patients, 111 inputs, 12 outcomes};
+\node[box=black!5] (rules) at (\cB,-1.35) {Label-free rules fixed a priori: admission-time columns only; outcomes \& day 1--3 columns removed};
+\node[box=blue!8]  (split) at (\cB,-2.7)  {Stratified 60/20/20 split, seed 463 (\texttt{splits\_mi.json})};
+\node[box=blue!15] (train) at (\cA,-4.2)  {\textbf{Train} 1{,}020 (163 deaths)\\5-fold stratified CV};
+\node[box=green!12](val)   at (\cB,-4.2)  {\textbf{Validation} 340 (54 deaths)};
+\node[box=red!12]  (test)  at (\cC,-4.2)  {\textbf{Test} 340 (54 deaths)\\locked};
+\node[box=blue!8]  (pipe)  at (\cA,-5.75) {Pipeline refit \emph{inside every training fold}: impute $\to$ encode $\to$ scale $\to$ bin / select / resample $\to$ model};
+\node[box=blue!8]  (tune)  at (\cA,-7.3)  {Grid search on Macro-F1\\selects the hyperparameters};
+\node[box=green!12](dev)   at (\cB,-7.3)  {Compare families; imbalance, error analysis, importance, robustness, bootstrap};
+\node[box=orange!18](freeze) at (\cB,-8.85) {\textbf{Freeze}: fitted models + hashes, threshold 0.5, MCDA weights \& rule};
+\node[box=red!12]  (final) at (\cC,-8.85) {\textbf{One} final evaluation of \emph{all} frozen candidates};
+\draw[arr] (raw) -- (rules);
+\draw[arr] (rules) -- (split);
+\draw[arr] (split.south) -- ++(0,-0.25) -| (train.north);
+\draw[arr] (split) -- (val);
+\draw[arr] (split.south) -- ++(0,-0.25) -| (test.north);
+\draw[arr] (train) -- (pipe);
+\draw[arr] (pipe) -- (tune);
+\draw[arr] (tune) -- node[lab, above]{tuned configs} (dev);
+\draw[arr] (val) -- (dev);
+\draw[arr] (tune.south) |- (freeze.west);
+\draw[arr] (dev) -- (freeze);
+\draw[arr] (freeze) -- (final);
+\draw[arr, dashed, color=red!60!black] (test) -- node[lab, right, text width=14mm]{no access before freeze} (final);
+\end{tikzpicture}

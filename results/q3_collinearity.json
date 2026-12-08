@@ -1,0 +1,6 @@
+{
+  "condition_number_numeric_corr": 319318.1223216241,
+  "smallest_eigenvalue": 6.484648537330825e-05,
+  "mean_ols_coef_sd_numeric": 0.20747508159796985,
+  "mean_ridge_coef_sd_numeric": 0.01946030069013945
+}

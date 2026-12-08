@@ -1,0 +1,46 @@
+{
+  "Decision Tree": {
+    "params": {
+      "clf__ccp_alpha": "0.0",
+      "clf__class_weight": "None",
+      "clf__criterion": "gini",
+      "clf__max_depth": "8",
+      "clf__min_samples_leaf": "10"
+    },
+    "sample_weight_balanced": false,
+    "cv_macro_f1": 0.7201912410435777,
+    "val_macro_f1": 0.6902560524122424
+  },
+  "Random Forest": {
+    "params": {
+      "clf__class_weight": "balanced_subsample",
+      "clf__max_depth": "4",
+      "clf__max_features": "0.05",
+      "clf__min_samples_leaf": "3"
+    },
+    "sample_weight_balanced": false,
+    "cv_macro_f1": 0.7783861963409772,
+    "val_macro_f1": 0.7672619047619047
+  },
+  "AdaBoost": {
+    "params": {
+      "clf__estimator": "DecisionTreeClassifier(max_depth=2)",
+      "clf__learning_rate": "1.0",
+      "clf__n_estimators": "100"
+    },
+    "sample_weight_balanced": false,
+    "cv_macro_f1": 0.7917526479893142,
+    "val_macro_f1": 0.7876536716849648
+  },
+  "Gradient Boosting": {
+    "params": {
+      "clf__learning_rate": "0.1",
+      "clf__max_depth": "2",
+      "clf__n_estimators": "200",
+      "clf__subsample": "0.7"
+    },
+    "sample_weight_balanced": true,
+    "cv_macro_f1": 0.7854590589658121,
+    "val_macro_f1": 0.7812587412587413
+  }
+}

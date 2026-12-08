@@ -1,0 +1,11 @@
+\begin{tabular}{llrrrrlr}
+\toprule
+case & feature & builtin\_importance & builtin\_rank\_of\_188 & perm\_auc\_drop\_train & perm\_auc\_drop\_val & individual\_drops & corr\_on\_train \\
+\midrule
+pure-noise feature (RF) & NOISE\_continuous & 0.0089 & 29.0000 & 0.0012 & 0.0018 & -- & -- \\
+pure-noise feature (RF) & NOISE\_binary & 0.0009 & 97.0000 & 0.0005 & -0.0000 & -- & -- \\
+correlated group (RF): individual vs joint permutation & S\_AD\_ORIT + D\_AD\_ORIT & -- & -- & -- & 0.0548 & S\_AD\_ORIT: 0.0142, D\_AD\_ORIT: 0.0062 & 0.8623 \\
+correlated group (RF): individual vs joint permutation & K\_BLOOD + GIPO\_K & -- & -- & -- & -0.0007 & K\_BLOOD: -0.0006, GIPO\_K: -0.0007 & -0.7080 \\
+correlated group (RF): individual vs joint permutation & ALT\_BLOOD + AST\_BLOOD & -- & -- & -- & 0.0009 & ALT\_BLOOD: -0.0005, AST\_BLOOD: 0.0010 & 0.4795 \\
+\bottomrule
+\end{tabular}

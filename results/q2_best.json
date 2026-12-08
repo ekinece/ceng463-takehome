@@ -1,0 +1,40 @@
+{
+  "Logistic Regression": {
+    "imbalance": "none",
+    "params": {
+      "clf__C": 0.316228,
+      "clf__l1_ratio": 0.0
+    },
+    "cv_macro_f1": 0.7651040785219726,
+    "val_macro_f1": 0.7820153505156527
+  },
+  "Gaussian NB": {
+    "imbalance": "class_weight",
+    "params": {
+      "clf__var_smoothing": 0.1
+    },
+    "cv_macro_f1": 0.7619704208818348,
+    "val_macro_f1": 0.7248122248122248
+  },
+  "Bernoulli NB": {
+    "imbalance": "none",
+    "params": {
+      "clf__alpha": 1.0,
+      "pre__cont__kb__n_bins": 8
+    },
+    "cv_macro_f1": 0.7848442401755087,
+    "val_macro_f1": 0.733397671753423
+  },
+  "k-NN": {
+    "imbalance": "oversample",
+    "params": {
+      "clf__n_neighbors": 41,
+      "clf__p": 1,
+      "clf__weights": "uniform"
+    },
+    "cv_macro_f1": 0.7212137844932655,
+    "val_macro_f1": 0.6975230603549187
+  },
+  "nb_representation_selected": "Bernoulli NB",
+  "strongest_non_tree": "Logistic Regression"
+}

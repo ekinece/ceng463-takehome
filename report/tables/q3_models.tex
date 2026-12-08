@@ -1,0 +1,13 @@
+\footnotesize
+\begin{tabular}{lllrrrr}
+\toprule
+Model & Selected hyperparameters & CV RMSE ($^\circ$C) & Train RMSE & Val MAE & Val RMSE & Val R$^2$ \\
+\midrule
+Dummy (mean) &  & 0.497 $\pm$ 0.047 & 0.498 & 0.315 & 0.461 & -0.001 \\
+OLS &  & 0.257 $\pm$ 0.023 & 0.234 & 0.206 & 0.258 & 0.686 \\
+Ridge & alpha=17.8 & 0.251 $\pm$ 0.020 & 0.238 & 0.203 & 0.253 & 0.698 \\
+Lasso & alpha=0.00316 & 0.249 $\pm$ 0.019 & 0.240 & 0.203 & 0.255 & 0.693 \\
+Decision tree & max\_depth=3, min\_samples\_leaf=5 & 0.257 $\pm$ 0.019 & 0.228 & 0.194 & 0.252 & 0.700 \\
+Random forest & max\_features=0.5, min\_samples\_leaf=3 & 0.241 $\pm$ 0.013 & 0.126 & 0.182 & 0.233 & 0.744 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,280 @@
+=== fetch_data.py ===
+exists: C:\Users\Vepa\Desktop\code\take_home_ekin\data\raw\mi\mi_original.csv
+exists: C:\Users\Vepa\Desktop\code\take_home_ekin\data\raw\irt\irt_original.csv
+=== fetch_data.py done in 1s ===
+=== q1_data_prep.py ===
+                                   Aspect                                                                                                                Finding
+0                                  Domain                                        Hospital records of 1,700 myocardial-infarction patients, Krasnoyarsk 1992-1995
+1                     Unit of observation                                                       One patient admission (ID unique, no repeated patients reported)
+2                                  Target                                                         In-hospital death (LET_IS>0): 271 died (15.9%) / 1429 survived
+3             Cause of death (LET_IS 1-7)                                                                              1:110, 2:18, 3:54, 4:23, 5:12, 6:27, 7:27
+4                   Admission-time inputs                                                               102 = 12 continuous + 12 ordinal-categorical + 78 binary
+5                          Missing values                                                                 101/102 inputs incomplete; 8.8% of input cells missing
+6      Unusable predictors (>90% missing)                                                       IBS_NASL (95.8%), KFK_BLOOD (99.8%) - removed by train-only rule
+7                 Informative missingness                   NA_R_3_n: 0.5% vs 45.8%; R_AB_3_n: 0.3% vs 45.4%; NOT_NA_3_n: 0.6% vs 45.4%; R_AB_2_n: 0.3% vs 38.4%
+8                              Duplicates                                                              0 duplicate rows (all columns), 0 duplicate input vectors
+9   Near-constant binaries (<1% minority)                                                                            31 columns, e.g. nr_01, nr_07, nr_08, np_01
+10                       Anomalous values  21 patients with a blood pressure of 0 (death rate 100%: plausibly shock, kept); 1 diastolic>systolic; 1 ESR>100 mm/h
+11           Redundant derived predictors                                           GIPO_K = 1[K<4] (4 contradictions), GIPER_NA = 1[Na>150] (15 contradictions)
+12               Temporal-leakage columns                           93-105 (pain relapse / opioids / NSAIDs on days 1-3): excluded for admission-time prediction
+13                Outcome-leakage columns                                           11 sibling complications, e.g. RAZRIV (rupture) implies death in 54/54 cases
+              sampling  mean_abs_dev_pp  p95_dev_pp  max_dev_pp  p_dev_gt_3pp  cv_fold_p95_dev_pp  p_rare_cause_absent
+0               random         1.952029    3.882353    7.000000        0.1375            5.686275                0.130
+1           stratified         0.058824    0.058824    0.058824        0.0000            0.294118                0.127
+2  stratified_by_cause         0.058824    0.058824    0.058824        0.0000            0.294118                0.000
+dropped by >90% rule: ['IBS_NASL', 'KFK_BLOOD']
+                   representation                                 used_by  n_features_out  val_rows_with_unseen_category
+0        dense (one-hot + scaled)  Logistic Regression, k-NN, Gaussian NB             251                              0
+1             discretised one-hot                            Bernoulli NB             283                              0
+2  tree (ordinal codes, unscaled)                    DT, RF, AdaBoost, GB             186                              0
+                                                           procedure             validity  cv_roc_auc  cv_roc_auc_sd  cv_pr_auc  cv_pr_auc_sd  cv_macro_f1  cv_macro_f1_sd  val_roc_auc  val_pr_auc  val_macro_f1
+0                               V0 valid pipeline (admission inputs)                VALID       0.895          0.021      0.708         0.056        0.746           0.031        0.906       0.709         0.745
+1                            V1 valid: top-10 selection inside folds                VALID       0.779          0.029      0.561         0.049        0.673           0.047        0.689       0.515         0.610
+2  L1 INVALID: preprocessing + top-10 selection on all rows, then CV              INVALID       0.778          0.025      0.573         0.058        0.660           0.035        0.689       0.515         0.610
+3              N0 valid: 2000 noise features, selection inside folds         VALID (null)       0.537          0.046      0.208         0.021        0.503           0.032        0.441       0.145         0.447
+4             N1 INVALID: 2000 noise features, selection on all rows       INVALID (null)       0.699          0.050      0.384         0.086        0.579           0.045        0.441       0.145         0.447
+5         S1 valid sensitivity: no missingness indicators/categories  VALID (sensitivity)       0.844          0.025      0.620         0.039        0.718           0.030        0.874       0.620         0.733
+6                   L2 INVALID: + day 1-3 columns (temporal leakage)              INVALID       0.919          0.017      0.795         0.025        0.792           0.031        0.927       0.815         0.798
+7          L3 INVALID: + 11 sibling outcome columns (target-derived)              INVALID       0.926          0.014      0.774         0.056        0.802           0.022        0.931       0.781         0.791
+=== q1_data_prep.py done in 23s ===
+=== q2_classification.py ===
+Logistic Regression  none          cvF1=0.765±0.041 cvAUC=0.897 valF1=0.782 {'clf__C': np.float64(0.316228), 'clf__l1_ratio': 0.0}
+Logistic Regression  class_weight  cvF1=0.754±0.020 cvAUC=0.894 valF1=0.755 {'clf__C': np.float64(0.316228), 'clf__l1_ratio': 0.0}
+Logistic Regression  oversample    cvF1=0.749±0.035 cvAUC=0.888 valF1=0.774 {'clf__C': np.float64(0.316228), 'clf__l1_ratio': 0.0}
+Gaussian NB          none          cvF1=0.760±0.021 cvAUC=0.846 valF1=0.726 {'clf__var_smoothing': np.float64(0.01)}
+Gaussian NB          class_weight  cvF1=0.762±0.027 cvAUC=0.871 valF1=0.725 {'clf__var_smoothing': np.float64(0.1)}
+Gaussian NB          oversample    cvF1=0.757±0.027 cvAUC=0.846 valF1=0.736 {'clf__var_smoothing': np.float64(0.01)}
+Bernoulli NB         none          cvF1=0.785±0.024 cvAUC=0.869 valF1=0.733 {'clf__alpha': 1.0, 'pre__cont__kb__n_bins': 8}
+Bernoulli NB         class_weight  cvF1=0.772±0.017 cvAUC=0.868 valF1=0.730 {'clf__alpha': 2.0, 'pre__cont__kb__n_bins': 5}
+Bernoulli NB         oversample    cvF1=0.763±0.023 cvAUC=0.861 valF1=0.715 {'clf__alpha': 5.0, 'pre__cont__kb__n_bins': 3}
+k-NN                 none          cvF1=0.656±0.041 cvAUC=0.634 valF1=0.645 {'clf__n_neighbors': 1, 'clf__p': 2, 'clf__weights': 'uniform'}
+k-NN                 oversample    cvF1=0.721±0.026 cvAUC=0.826 valF1=0.698 {'clf__n_neighbors': 41, 'clf__p': 1, 'clf__weights': 'uniform'}
+                 model                               imbalance  cv_macro_f1  accuracy  macro_f1  f1_died  roc_auc  pr_auc
+0       Majority dummy                                       -        0.457     0.841     0.457    0.000    0.500   0.159
+1  Logistic Regression                                    none        0.765     0.897     0.782    0.624    0.909   0.731
+2          Gaussian NB            class weights / equal priors        0.762     0.853     0.725    0.537    0.881   0.614
+3         Bernoulli NB                                    none        0.785     0.847     0.733    0.559    0.876   0.652
+4                 k-NN  random oversampling (train folds only)        0.721     0.832     0.698    0.496    0.815   0.531
+strongest non-tree (by validation Macro-F1): Logistic Regression
+               error                                                                         category   n
+0  FN (missed death)                                                              missing-data driven   1
+1  FN (missed death)                                               progressive failure under-weighted  10
+2  FN (missed death)  sudden/mechanical death (rupture, embolism, asystole, VF) - few admission signs  14
+3   FP (false alarm)                                                            diffuse weak evidence   1
+4   FP (false alarm)                                                              missing-data driven   4
+5   FP (false alarm)                                                       old age + comorbid history   2
+6   FP (false alarm)                      severe presentation (shock / pulmonary oedema) but survived   3
+                        cause  n_val  detected    recall  median_p
+0         1 cardiogenic shock     23        14  0.608696  0.627522
+1          2 pulmonary oedema      3         3  1.000000  0.865425
+2        3 myocardial rupture     11         4  0.363636  0.411887
+3           4 progressive CHF      2         0  0.000000  0.237791
+4           5 thromboembolism      2         0  0.000000  0.264919
+5                  6 asystole      7         3  0.428571  0.110900
+6  7 ventricular fibrillation      6         5  0.833333  0.819545
+    bin   n  error_rate  death_rate
+0   0-2  94    0.106383    0.148936
+1   3-5  94    0.148936    0.202128
+2  6-10  94    0.085106    0.095745
+3   >10  58    0.051724    0.206897
+=== q2_classification.py done in 20s ===
+=== q3_regression.py ===
+                       Aspect                                                                                                          Finding
+0                      Domain            Clinical study of infrared thermography vs oral temperature (FDA / U. Maryland), 1,020 adult subjects
+1                      Target            aveOralM, oral temperature in monitor mode (deg C): mean 37.03, sd 0.51, range 35.54-40.34, skew 1.98
+2                  Fever tail                                                                       111 subjects >= 37.5 C (10.9%), 49 >= 38 C
+3   Target outliers (1.5 IQR)                                                                                108 values outside [36.23, 37.68]
+4                      Inputs           30 numeric (4 ambient/setup + 26 facial thermal readings) + 3 categorical (Gender, Age bin, Ethnicity)
+5              Missing values                                    Distance: 2 missing + 1 implausible value (79 m) set to missing by fixed rule
+6     Inconsistent categories                Age bins '21-25', '26-30' overlap with '21-30' (10 subjects); one-hot handles it as its own level
+7                Collinearity                                84 of 900 numeric pairs with |r| > 0.9; max |r| = 0.9998 (e.g. T_RC1 ~ T_RC_Max1)
+8        Strongest predictors                                           T_Max1 r=0.85; canthiMax1 r=0.78; canthi4Max1 r=0.78; T_RC_Max1 r=0.77
+9              Leakage hazard                     aveOralF (fast-mode oral reading of the same subject, r = 0.88) excluded; SubjectID excluded
+10                 Duplicates                                                                               0 duplicate rows; SubjectID unique
+11                 Partitions  train 612 / val 204 / test 204 (quintile-stratified); target mean train 37.030, val 37.019 (test not inspected)
+{'model': 'Dummy (mean)', 'best_params': '{}', 'cv_RMSE_C': np.float64(0.496999583703151), 'cv_RMSE_sd': np.float64(0.04731803260621388), 'train_RMSE_C': 0.4976055754156035, 'val_MAE_C': 0.314814814814815, 'val_RMSE_C': 0.46052248274162766, 'val_R2': -0.0005910622780114227, 'fit_s': 0.07280549999995856}
+{'model': 'OLS', 'best_params': '{}', 'cv_RMSE_C': np.float64(0.25721732913947726), 'cv_RMSE_sd': np.float64(0.022814883414129725), 'train_RMSE_C': 0.23441264839143738, 'val_MAE_C': 0.2063393249612756, 'val_RMSE_C': 0.25807000660938323, 'val_R2': 0.6857827593629839, 'fit_s': 0.05366590000085125}
+{'model': 'Ridge', 'best_params': "{'alpha': np.float64(17.78279)}", 'cv_RMSE_C': np.float64(0.25082813838015927), 'cv_RMSE_sd': np.float64(0.01988298242603462), 'train_RMSE_C': 0.23836131547283163, 'val_MAE_C': 0.20280918991589936, 'val_RMSE_C': 0.25281486802666403, 'val_R2': 0.6984494208086043, 'fit_s': 5.3133987999990495}
+{'model': 'Lasso', 'best_params': "{'alpha': np.float64(0.00316)}", 'cv_RMSE_C': np.float64(0.24896903301215612), 'cv_RMSE_sd': np.float64(0.018656924305075043), 'train_RMSE_C': 0.24029625653705858, 'val_MAE_C': 0.20261628248216276, 'val_RMSE_C': 0.2552824388931175, 'val_R2': 0.6925341930445237, 'fit_s': 0.3365091999985452}
+{'model': 'Decision tree', 'best_params': "{'max_depth': 3, 'min_samples_leaf': 5}", 'cv_RMSE_C': np.float64(0.25656782673973155), 'cv_RMSE_sd': np.float64(0.019014486122070007), 'train_RMSE_C': 0.22818514674144375, 'val_MAE_C': 0.19416829141120398, 'val_RMSE_C': 0.25203896440076107, 'val_R2': 0.7002975332188704, 'fit_s': 0.42729789999975765}
+{'model': 'Random forest', 'best_params': "{'max_features': 0.5, 'min_samples_leaf': 3}", 'cv_RMSE_C': np.float64(0.2410738140071992), 'cv_RMSE_sd': np.float64(0.012744548651777815), 'train_RMSE_C': 0.1257199072713104, 'val_MAE_C': 0.18160864275081254, 'val_RMSE_C': 0.2329878875584262, 'val_R2': 0.7438928919745404, 'fit_s': 4.936206599999423}
+   model      alpha   L2_norm   L1_norm  n_nonzero  max_abs_coef  n_features
+0    OLS   0.000000  2.246288  7.240080         46      1.427907          46
+1  Ridge  17.782794  0.309782  1.408389         46      0.211491          46
+2  Lasso   0.003162  0.350344  0.869408         19      0.309629          46
+        feature  lasso_selection_freq  ols_coef_sd  ridge_coef_sd  ols_sign_flip_rate  ridge_sign_flip_rate
+8         T_RC1                 0.085        0.760          0.015               0.415                 0.045
+11    T_RC_Max1                 0.100        0.716          0.016               0.415                 0.040
+19  canthi4Max1                 0.015        0.713          0.017               0.140                 0.400
+18   canthiMax1                 0.035        0.704          0.019               0.185                 0.410
+12        T_LC1                 0.185        0.588          0.013               0.010                 0.025
+15    T_LC_Max1                 0.025        0.544          0.014               0.015                 0.250
+29    T_OR_Max1                 0.195        0.457          0.013               0.215                 0.000
+28        T_OR1                 0.885        0.456          0.011               0.175                 0.000
+13    T_LC_Dry1                 0.040        0.179          0.017               0.290                 0.295
+9     T_RC_Dry1                 0.060        0.160          0.022               0.100                 0.320
+4     Max1R13_1                 0.240        0.157          0.023               0.070                 0.075
+5     Max1L13_1                 0.080        0.116          0.020               0.405                 0.150
+            model  SubjectID  actual   pred  residual  aveOralF_same_subject  oral_mode_gap  T_OR1  canthiMax1  T_atm  Humidity  Distance    Age  Gender
+0           Ridge  180221-10   39.54  38.82      0.72                  39.15           0.39  37.88       38.15   28.6      49.2      0.60  21-25    Male
+1           Ridge  180326-05   36.24  36.95     -0.71                  36.70          -0.46  36.09       35.00   24.0      16.5      0.70  21-25  Female
+2           Ridge  180214-02   37.14  37.85     -0.71                  36.95           0.19  36.67       36.69   23.3      23.4      0.65  18-20    Male
+3           Ridge  170223-07   38.44  37.79      0.65                  38.50          -0.06  36.88       36.88   26.5      41.8      0.68  18-20    Male
+4           Ridge  180326-02   37.24  37.85     -0.61                  36.90           0.34  36.28       36.56   23.8      15.1      0.70  21-25    Male
+5           Ridge  180221-01   37.94  37.37      0.57                  37.15           0.79  36.24       36.40   26.3      55.2      0.60  21-25    Male
+6   Random forest  180326-05   36.24  36.96     -0.72                  36.70          -0.46  36.09       35.00   24.0      16.5      0.70  21-25  Female
+7   Random forest  180214-02   37.14  37.85     -0.71                  36.95           0.19  36.67       36.69   23.3      23.4      0.65  18-20    Male
+8   Random forest  170404-03   38.29  38.97     -0.68                  37.35           0.94  37.74       37.38   25.0      50.6      0.65  18-20    Male
+9   Random forest  180420-03   37.39  36.76      0.63                  37.20           0.19  35.47       35.56   24.0      16.9      0.70  21-25    Male
+10  Random forest   161202-5   36.14  36.76     -0.62                  36.60          -0.46  35.09       34.91   23.1      22.8      0.80  18-20  Female
+11  Random forest  180131-05   36.49  37.08     -0.59                  36.40           0.09  36.15       35.67   24.7      12.2      0.60  18-20  Female
+        band   n  mean_residual       MAE
+0      <36.8  67      -0.155522  0.236718
+1  36.8-37.2  94      -0.017505  0.165870
+2  37.2-37.5  22       0.057385  0.229733
+3     >=37.5  21       0.212722  0.231763
+=== q3_regression.py done in 21s ===
+=== q4_trees.py ===
+Decision_Tree                 960 cfgs   87.5s  cvF1=0.720  {'clf__ccp_alpha': 0.0, 'clf__class_weight': None, 'clf__criterion': 'gini', 'clf__max_depth': 8, 'clf__min_samples_leaf': 10}
+  criterion  best_cv_macro_f1     sd  cv_roc_auc_at_best  median_cv_macro_f1_all_configs best_depth  best_min_leaf  best_ccp_alpha best_class_weight
+0      gini             0.720  0.014               0.730                           0.642          8             10           0.000              None
+1   entropy             0.717  0.031               0.748                           0.630       None             10           0.003              None
+2  log_loss             0.717  0.031               0.748                           0.630       None             10           0.003              None
+   leaf                                                          rule  n_train  death_rate_train  n_val  death_rate_val predicted
+0     1                                                ZSN_A <= -0.50       33             0.939      9           0.889      died
+1     4  ZSN_A > -0.50 AND S_AD_ORIT <= 112.50 AND S_AD_ORIT <= 85.00       31             0.677     17           0.588      died
+4     8        ZSN_A > -0.50 AND S_AD_ORIT > 112.50 AND NITR_S > 0.50       84             0.310     36           0.306      died
+2     5   ZSN_A > -0.50 AND S_AD_ORIT <= 112.50 AND S_AD_ORIT > 85.00      122             0.254     41           0.220      died
+3     7       ZSN_A > -0.50 AND S_AD_ORIT > 112.50 AND NITR_S <= 0.50      750             0.072    237           0.068  survived
+Random_Forest                  96 cfgs   26.3s  cvF1=0.778  {'clf__class_weight': 'balanced_subsample', 'clf__max_depth': 4, 'clf__max_features': 0.05, 'clf__min_samples_leaf': 3}
+  max_features  mean_tree_corr  mean_single_tree_val_auc  forest_val_auc  forest_oob_auc  forest_train_auc  forest_val_macro_f1
+0            1           0.107                     0.566           0.875           0.853             0.914                0.723
+1         0.02           0.195                     0.627           0.895           0.882             0.933                0.730
+2         sqrt           0.289                     0.695           0.883           0.880             0.942                0.767
+3          0.2           0.351                     0.719           0.870           0.872             0.942                0.740
+4          0.5           0.372                     0.725           0.867           0.850             0.941                0.737
+5          1.0           0.391                     0.723           0.864           0.843             0.942                0.727
+  max_depth  train_auc  oob_auc  val_auc  train_macro_f1  val_macro_f1
+0         2      0.920    0.881    0.883           0.794         0.744
+1         4      0.950    0.884    0.895           0.848         0.768
+2         6      0.976    0.883    0.898           0.899         0.761
+3         8      0.995    0.881    0.898           0.953         0.761
+4        12      1.000    0.879    0.894           0.991         0.739
+5        16      1.000    0.893    0.889           1.000         0.701
+6      None      1.000    0.899    0.878           1.000         0.705
+AdaBoost_none                  60 cfgs   19.2s  cvF1=0.792  {'clf__estimator': DecisionTreeClassifier(max_depth=2), 'clf__learning_rate': 1.0, 'clf__n_estimators': 100}
+AdaBoost_balanced              60 cfgs   20.9s  cvF1=0.775  {'clf__estimator': DecisionTreeClassifier(max_depth=2), 'clf__learning_rate': 1.0, 'clf__n_estimators': 400}
+  AdaBoost: chosen sample weighting = none
+Gradient_Boosting_none         48 cfgs   11.4s  cvF1=0.771  {'clf__learning_rate': 0.2, 'clf__max_depth': 2, 'clf__n_estimators': 200, 'clf__subsample': 0.7}
+Gradient_Boosting_balanced     48 cfgs   11.4s  cvF1=0.785  {'clf__learning_rate': 0.1, 'clf__max_depth': 2, 'clf__n_estimators': 200, 'clf__subsample': 0.7}
+  Gradient Boosting: chosen sample weighting = balanced
+                                model  cv_macro_f1  train_macro_f1  train_roc_auc  val_accuracy  val_macro_f1  val_f1_died  val_roc_auc  val_pr_auc   fit_s  infer_ms_per_1000
+0                       Decision Tree       0.7202          0.7853         0.8787        0.8618        0.6903       0.4598       0.7954      0.5514  0.0274             0.0113
+1                       Random Forest       0.7784          0.8324         0.9441        0.8647        0.7673       0.6167       0.8896      0.6837  0.3426             0.0402
+2                            AdaBoost       0.7918          0.9515         0.9985        0.8882        0.7877       0.6415       0.8880      0.6673  0.2748             0.0383
+3                   Gradient Boosting       0.7855          0.9208         0.9966        0.8647        0.7813       0.6462       0.9000      0.7287  0.3255             0.0109
+4  Logistic Regression (Q2 reference)       0.7651          0.8501         0.9656        0.8971        0.7820       0.6237       0.9094      0.7313  0.0297             0.0141
+               model  spearman_builtin_vs_perm  top10_overlap  n_features_perm_le_0
+0      Decision Tree                     0.744             10                    88
+1      Random Forest                     0.344              8                    37
+2           AdaBoost                     0.422              6                    64
+3  Gradient Boosting                     0.653              7                    49
+                                                     case                feature  builtin_importance  builtin_rank_of_188  perm_auc_drop_train  perm_auc_drop_val                       individual_drops  corr_on_train
+0                                 pure-noise feature (RF)       NOISE_continuous            0.008876                 29.0             0.001206           0.001824                                    NaN            NaN
+1                                 pure-noise feature (RF)           NOISE_binary            0.000876                 97.0             0.000478          -0.000030                                    NaN            NaN
+2  correlated group (RF): individual vs joint permutation  S_AD_ORIT + D_AD_ORIT                 NaN                  NaN                  NaN           0.054813   S_AD_ORIT: 0.0142, D_AD_ORIT: 0.0062       0.862306
+3  correlated group (RF): individual vs joint permutation       K_BLOOD + GIPO_K                 NaN                  NaN                  NaN          -0.000740      K_BLOOD: -0.0006, GIPO_K: -0.0007      -0.707968
+4  correlated group (RF): individual vs joint permutation  ALT_BLOOD + AST_BLOOD                 NaN                  NaN                  NaN           0.000939  ALT_BLOOD: -0.0005, AST_BLOOD: 0.0010       0.479488
+=== q4_trees.py done in 241s ===
+=== q5_selection.py ===
+Logistic Regression  F1 0.766±0.038  AUC 0.896±0.024
+Bernoulli NB         F1 0.787±0.036  AUC 0.875±0.044
+k-NN                 F1 0.714±0.042  AUC 0.825±0.050
+Decision Tree        F1 0.712±0.038  AUC 0.752±0.039
+Random Forest        F1 0.774±0.033  AUC 0.889±0.042
+AdaBoost             F1 0.776±0.036  AUC 0.891±0.029
+Gradient Boosting    F1 0.770±0.035  AUC 0.891±0.030
+                 model  clean  mean_corrupted  retention  at_30pct
+0  Logistic Regression  0.782           0.677      0.866     0.657
+1         Bernoulli NB  0.733           0.291      0.397     0.185
+2                 k-NN  0.698           0.646      0.926     0.641
+3        Decision Tree  0.698           0.472      0.675     0.460
+4        Random Forest  0.767           0.627      0.818     0.634
+5             AdaBoost  0.788           0.627      0.796     0.617
+6    Gradient Boosting  0.781           0.673      0.861     0.665
+          A                    B              source    metric  observed_diff  ci_low  ci_high  share_diff_gt_0  B_valid                                                        sampling_unit  B_requested
+0  AdaBoost  Logistic Regression  validation (n=340)  Macro-F1         0.0056 -0.0362   0.0500           0.5986     5000  patient (row), resampled with replacement, same indices for A and B         5000
+1  AdaBoost  Logistic Regression  validation (n=340)   ROC-AUC        -0.0214 -0.0488   0.0041           0.0542     5000  patient (row), resampled with replacement, same indices for A and B         5000
+2  AdaBoost  Logistic Regression  OOF train (n=1020)  Macro-F1         0.0268 -0.0042   0.0594           0.9514     5000  patient (row), resampled with replacement, same indices for A and B         5000
+3  AdaBoost  Logistic Regression  OOF train (n=1020)   ROC-AUC        -0.0006 -0.0184   0.0173           0.4664     5000  patient (row), resampled with replacement, same indices for A and B         5000
+                 model  val_macro_f1  cv_macro_f1  cv_pr_auc  robust_mean_corrupted_f1  cv_f1_sd  interpretability_1to5  fit_s  infer_ms_per_1000  simplicity_1to5  performance  robustness  stability  interpretability  train_cost  inference_cost  simplicity  score
+0  Logistic Regression         0.782        0.766      0.708                     0.677     0.038                      5  0.031             13.929                5        0.897       1.000      0.393              1.00       0.981           0.866       1.000  0.895
+1        Random Forest         0.767        0.774      0.696                     0.627     0.033                      2  0.340             40.211                3        0.850       0.872      1.000              0.25       0.000           0.462       0.333  0.666
+2             AdaBoost         0.788        0.776      0.716                     0.627     0.036                      2  0.271             37.817                2        1.000       0.871      0.585              0.25       0.093           0.486       0.000  0.649
+3    Gradient Boosting         0.781        0.770      0.706                     0.673     0.035                      1  0.328             10.874                2        0.916       0.989      0.785              0.00       0.014           0.961       0.000  0.646
+4         Bernoulli NB         0.733        0.787      0.687                     0.291     0.036                      4  0.035             23.003                4        0.713       0.000      0.630              0.75       0.926           0.675       0.667  0.572
+5        Decision Tree         0.698        0.712      0.526                     0.472     0.038                      4  0.029              9.806                4        0.000       0.468      0.354              0.75       1.000           1.000       0.667  0.408
+6                 k-NN         0.698        0.714      0.559                     0.646     0.042                      2  0.032            135.304                4        0.007       0.920      0.000              0.25       0.966           0.000       0.667  0.339
+           criterion  factor               winner            runner_up    margin
+0        performance     0.0  Logistic Regression        Decision Tree  0.266861
+1        performance     0.5  Logistic Regression        Random Forest  0.268556
+2        performance     2.0  Logistic Regression             AdaBoost  0.155697
+3        performance     3.0  Logistic Regression             AdaBoost  0.102354
+4         robustness     0.0  Logistic Regression         Bernoulli NB  0.154638
+5         robustness     0.5  Logistic Regression        Random Forest  0.241044
+6         robustness     2.0  Logistic Regression    Gradient Boosting  0.209930
+7         robustness     3.0  Logistic Regression    Gradient Boosting  0.181494
+8          stability     0.0  Logistic Regression             AdaBoost  0.295058
+9          stability     0.5  Logistic Regression             AdaBoost  0.269439
+10         stability     2.0  Logistic Regression        Random Forest  0.153715
+11         stability     3.0  Logistic Regression        Random Forest  0.090346
+12  interpretability     0.0  Logistic Regression    Gradient Boosting  0.117343
+13  interpretability     0.5  Logistic Regression        Random Forest  0.187577
+14  interpretability     2.0  Logistic Regression        Random Forest  0.297616
+15  interpretability     3.0  Logistic Regression         Bernoulli NB  0.306700
+16        train_cost     0.0  Logistic Regression        Random Forest  0.190243
+17        train_cost     0.5  Logistic Regression        Random Forest  0.210507
+18        train_cost     2.0  Logistic Regression        Random Forest  0.265511
+19        train_cost     3.0  Logistic Regression        Random Forest  0.298014
+20    inference_cost     0.0  Logistic Regression        Random Forest  0.220591
+21    inference_cost     0.5  Logistic Regression        Random Forest  0.225293
+22    inference_cost     2.0  Logistic Regression    Gradient Boosting  0.233357
+23    inference_cost     3.0  Logistic Regression    Gradient Boosting  0.218462
+24        simplicity     0.0  Logistic Regression             AdaBoost  0.162646
+25        simplicity     0.5  Logistic Regression             AdaBoost  0.206717
+26        simplicity     2.0  Logistic Regression        Random Forest  0.269478
+27        simplicity     3.0  Logistic Regression        Random Forest  0.302577
+28       performance     inf             AdaBoost    Gradient Boosting  0.083665
+29        robustness     inf  Logistic Regression    Gradient Boosting  0.010875
+30         stability     inf        Random Forest    Gradient Boosting  0.215222
+31  interpretability     inf  Logistic Regression         Bernoulli NB  0.250000
+32        train_cost     inf        Decision Tree  Logistic Regression  0.019436
+33    inference_cost     inf        Decision Tree    Gradient Boosting  0.039420
+34        simplicity     inf  Logistic Regression         Bernoulli NB  0.333333
+weighting                model  Dirichlet around baseline (conc. 20)  performance >= 0.5 (uniform otherwise)  uniform Dirichlet(1,...,1)
+0                     AdaBoost                                 0.000                                   0.000                       0.000
+1                 Bernoulli NB                                 0.000                                   0.000                       0.002
+2                Decision Tree                                 0.000                                   0.000                       0.002
+3            Gradient Boosting                                 0.001                                   0.025                       0.014
+4          Logistic Regression                                 0.991                                   0.953                       0.949
+5                Random Forest                                 0.007                                   0.022                       0.032
+6                         k-NN                                 0.000                                   0.000                       0.000
+FROZEN. selected: Logistic Regression
+                 model selected  accuracy  macro_f1  f1_died  roc_auc  pr_auc  recall_died  FN  FP  macro_f1_ci_low  macro_f1_ci_high
+0       Majority dummy              0.841     0.457    0.000    0.500   0.159        0.000  54   0            0.444             0.468
+1  Logistic Regression      YES     0.909     0.814    0.680    0.906   0.747        0.611  21  10            0.750             0.870
+2         Bernoulli NB              0.865     0.739    0.558    0.868   0.657        0.537  25  21            0.672             0.802
+3                 k-NN              0.865     0.739    0.558    0.838   0.578        0.537  25  21            0.671             0.805
+4        Decision Tree              0.874     0.711    0.494    0.799   0.572        0.389  33  10            0.636             0.782
+5        Random Forest              0.871     0.761    0.600    0.866   0.638        0.611  21  23            0.699             0.820
+6             AdaBoost              0.900     0.810    0.679    0.889   0.717        0.667  18  16            0.749             0.864
+7    Gradient Boosting              0.862     0.778    0.641    0.905   0.746        0.778  12  35            0.716             0.835
+           model  MAE_C  RMSE_C     R2
+0   Dummy (mean)  0.363   0.585 -0.000
+1            OLS  0.227   0.292  0.751
+2          Ridge  0.222   0.289  0.756
+3          Lasso  0.221   0.287  0.759
+4  Decision tree  0.217   0.288  0.757
+5  Random forest  0.213   0.286  0.761
+=== q5_selection.py done in 80s ===
+tables written to C:\Users\Vepa\Desktop\code\take_home_ekin\report\tables

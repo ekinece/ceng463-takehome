@@ -1,0 +1,9 @@
+{
+  "n_val": 340,
+  "n_tied_at_0.5": 5,
+  "tied_true_died": 2,
+  "tied_true_survived": 3,
+  "n_predictions_that_differ": 5,
+  "val_macro_f1_predict_argmax_Q4": 0.6902560524122424,
+  "val_macro_f1_threshold_0.5_Q5": 0.6983141082519965
+}

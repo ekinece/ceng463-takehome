@@ -1,0 +1,12 @@
+\scriptsize
+\begin{tabular}{P{0.5\linewidth}rrrrl}
+\toprule
+Decision path (root $\to$ leaf) & n train & Death rate (train) & n val & Death rate (val) & Predicted \\
+\midrule
+ZSN\_A $\leq$ -0.50 & 33 & 0.939 & 9 & 0.889 & died \\
+ZSN\_A > -0.50 \textbf{AND} S\_AD\_ORIT $\leq$ 112.50 \textbf{AND} S\_AD\_ORIT $\leq$ 85.00 & 31 & 0.677 & 17 & 0.588 & died \\
+ZSN\_A > -0.50 \textbf{AND} S\_AD\_ORIT > 112.50 \textbf{AND} NITR\_S > 0.50 & 84 & 0.310 & 36 & 0.306 & died \\
+ZSN\_A > -0.50 \textbf{AND} S\_AD\_ORIT $\leq$ 112.50 \textbf{AND} S\_AD\_ORIT > 85.00 & 122 & 0.254 & 41 & 0.220 & died \\
+ZSN\_A > -0.50 \textbf{AND} S\_AD\_ORIT > 112.50 \textbf{AND} NITR\_S $\leq$ 0.50 & 750 & 0.072 & 237 & 0.068 & survived \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,13 @@
+|--- ZSN_A <= -0.50
+|   |--- weights: [1.19, 96.99] class: 1
+|--- ZSN_A >  -0.50
+|   |--- S_AD_ORIT <= 112.50
+|   |   |--- S_AD_ORIT <= 85.00
+|   |   |   |--- weights: [5.95, 65.71] class: 1
+|   |   |--- S_AD_ORIT >  85.00
+|   |   |   |--- weights: [54.15, 96.99] class: 1
+|   |--- S_AD_ORIT >  112.50
+|   |   |--- NITR_S <= 0.50
+|   |   |   |--- weights: [414.19, 168.96] class: 0
+|   |   |--- NITR_S >  0.50
+|   |   |   |--- weights: [34.52, 81.35] class: 1

@@ -1,0 +1,8 @@
+model,Dirichlet around baseline (conc. 20),performance >= 0.5 (uniform otherwise),"uniform Dirichlet(1,...,1)"
+AdaBoost,0.0004,0.0,0.0004
+Bernoulli NB,0.0,0.0,0.0025
+Decision Tree,0.0,0.0,0.0023
+Gradient Boosting,0.0013,0.025,0.0137
+Logistic Regression,0.9911,0.9534,0.9494
+Random Forest,0.0072,0.0216,0.0317
+k-NN,0.0,0.0,0.0

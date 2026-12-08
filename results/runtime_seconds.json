@@ -1,0 +1,8 @@
+{
+  "fetch_data.py": 0.6,
+  "q1_data_prep.py": 23.1,
+  "q2_classification.py": 19.8,
+  "q3_regression.py": 20.9,
+  "q4_trees.py": 241.2,
+  "q5_selection.py": 80.2
+}

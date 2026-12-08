@@ -1,0 +1,10 @@
+\footnotesize
+\begin{tabular}{llr}
+\toprule
+Representation & Used by & Features after transform \\
+\midrule
+dense (one-hot + scaled) & Logistic Regression, k-NN, Gaussian NB & 251 \\
+discretised one-hot & Bernoulli NB & 283 \\
+tree (ordinal codes, unscaled) & DT, RF, AdaBoost, GB & 186 \\
+\bottomrule
+\end{tabular}

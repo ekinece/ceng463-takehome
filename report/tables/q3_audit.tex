@@ -1,0 +1,19 @@
+\footnotesize
+\begin{tabular}{P{0.22\linewidth}P{0.72\linewidth}}
+\toprule
+Aspect & Finding \\
+\midrule
+Domain & Clinical study of infrared thermography vs oral temperature (FDA / U. Maryland), 1,020 adult subjects \\
+Target & aveOralM, oral temperature in monitor mode (deg C): mean 37.03, sd 0.51, range 35.54-40.34, skew 1.98 \\
+Fever tail & 111 subjects $\geq$ 37.5 C (10.9\%), 49 $\geq$ 38 C \\
+Target outliers (1.5 IQR) & 108 values outside [36.23, 37.68] \\
+Inputs & 30 numeric (4 ambient/setup + 26 facial thermal readings) + 3 categorical (Gender, Age bin, Ethnicity) \\
+Missing values & Distance: 2 missing + 1 implausible value (79 m) set to missing by fixed rule \\
+Inconsistent categories & Age bins '21-25', '26-30' overlap with '21-30' (10 subjects); one-hot handles it as its own level \\
+Collinearity & 84 of 900 numeric pairs with |r| > 0.9; max |r| = 0.9998 (e.g. T\_RC1 $\sim$ T\_RC\_Max1) \\
+Strongest predictors & T\_Max1 r=0.85; canthiMax1 r=0.78; canthi4Max1 r=0.78; T\_RC\_Max1 r=0.77 \\
+Leakage hazard & aveOralF (fast-mode oral reading of the same subject, r = 0.88) excluded; SubjectID excluded \\
+Duplicates & 0 duplicate rows; SubjectID unique \\
+Partitions & train 612 / val 204 / test 204 (quintile-stratified); target mean train 37.030, val 37.019 (test not inspected) \\
+\bottomrule
+\end{tabular}

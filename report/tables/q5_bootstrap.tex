@@ -1,0 +1,11 @@
+\scriptsize
+\begin{tabular}{llllrrrrr}
+\toprule
+Model A & Model B & Predictions & Metric & A $-$ B & 95\% CI low & 95\% CI high & P*(A>B) & Resamples \\
+\midrule
+AdaBoost & Logistic Regression & validation (n=340) & Macro-F1 & +0.006 & -0.036 & +0.050 & 0.599 & 5000 \\
+AdaBoost & Logistic Regression & validation (n=340) & ROC-AUC & -0.021 & -0.049 & +0.004 & 0.054 & 5000 \\
+AdaBoost & Logistic Regression & OOF train (n=1020) & Macro-F1 & +0.027 & -0.004 & +0.059 & 0.951 & 5000 \\
+AdaBoost & Logistic Regression & OOF train (n=1020) & ROC-AUC & -0.001 & -0.018 & +0.017 & 0.466 & 5000 \\
+\bottomrule
+\end{tabular}

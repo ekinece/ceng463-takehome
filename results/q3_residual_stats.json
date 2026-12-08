@@ -1,0 +1,5 @@
+{
+  "corr_abs_residual_vs_abs_mode_gap": 0.16550767563458957,
+  "corr_residual_vs_actual": 0.492025844029142,
+  "best_model_by_cv": "Random forest"
+}

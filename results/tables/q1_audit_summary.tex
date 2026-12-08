@@ -1,0 +1,20 @@
+\begin{tabular}{ll}
+\toprule
+Aspect & Finding \\
+\midrule
+Domain & Hospital records of 1,700 myocardial-infarction patients, Krasnoyarsk 1992-1995 \\
+Unit of observation & One patient admission (ID unique, no repeated patients reported) \\
+Target & In-hospital death (LET\_IS>0): 271 died (15.9\%) / 1429 survived \\
+Cause of death (LET\_IS 1-7) & 1:110, 2:18, 3:54, 4:23, 5:12, 6:27, 7:27 \\
+Admission-time inputs & 102 = 12 continuous + 12 ordinal-categorical + 78 binary \\
+Missing values & 101/102 inputs incomplete; 8.8\% of input cells missing \\
+Unusable predictors (>90\% missing) & IBS\_NASL (95.8\%), KFK\_BLOOD (99.8\%) - removed by train-only rule \\
+Informative missingness & NA\_R\_3\_n: 0.5\% vs 45.8\%; R\_AB\_3\_n: 0.3\% vs 45.4\%; NOT\_NA\_3\_n: 0.6\% vs 45.4\%; R\_AB\_2\_n: 0.3\% vs 38.4\% \\
+Duplicates & 0 duplicate rows (all columns), 0 duplicate input vectors \\
+Near-constant binaries (<1\% minority) & 31 columns, e.g. nr\_01, nr\_07, nr\_08, np\_01 \\
+Anomalous values & 21 patients with a blood pressure of 0 (death rate 100\%: plausibly shock, kept); 1 diastolic>systolic; 1 ESR>100 mm/h \\
+Redundant derived predictors & GIPO\_K = 1[K<4] (4 contradictions), GIPER\_NA = 1[Na>150] (15 contradictions) \\
+Temporal-leakage columns & 93-105 (pain relapse / opioids / NSAIDs on days 1-3): excluded for admission-time prediction \\
+Outcome-leakage columns & 11 sibling complications, e.g. RAZRIV (rupture) implies death in 54/54 cases \\
+\bottomrule
+\end{tabular}

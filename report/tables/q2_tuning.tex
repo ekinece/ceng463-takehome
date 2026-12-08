@@ -1,0 +1,18 @@
+\scriptsize
+\begin{tabular}{llrP{0.24\linewidth}crrr}
+\toprule
+Model & Imbalance strategy & Configs & Best hyperparameters & CV Macro-F1 & CV AUC & CV PR-AUC & CV recall(died) \\
+\midrule
+Logistic Regression & none & 18 & C=0.316, l1\_ratio=0 & 0.765 $\pm$ 0.041 & 0.897 & 0.707 & 0.492 \\
+Logistic Regression & class weights / equal priors & 18 & C=0.316, l1\_ratio=0 & 0.754 $\pm$ 0.020 & 0.894 & 0.707 & 0.712 \\
+Logistic Regression & random oversampling & 18 & C=0.316, l1\_ratio=0 & 0.749 $\pm$ 0.035 & 0.888 & 0.696 & 0.675 \\
+Gaussian NB & none & 10 & var\_smoothing=0.01 & 0.760 $\pm$ 0.021 & 0.846 & 0.597 & 0.571 \\
+Gaussian NB & class weights / equal priors & 10 & var\_smoothing=0.1 & 0.762 $\pm$ 0.027 & 0.871 & 0.671 & 0.590 \\
+Gaussian NB & random oversampling & 10 & var\_smoothing=0.01 & 0.757 $\pm$ 0.027 & 0.846 & 0.584 & 0.571 \\
+Bernoulli NB & none & 18 & alpha=1, n\_bins=8 & 0.785 $\pm$ 0.024 & 0.869 & 0.678 & 0.644 \\
+Bernoulli NB & class weights / equal priors & 18 & alpha=2, n\_bins=5 & 0.772 $\pm$ 0.017 & 0.868 & 0.672 & 0.663 \\
+Bernoulli NB & random oversampling & 18 & alpha=5, n\_bins=3 & 0.763 $\pm$ 0.023 & 0.861 & 0.667 & 0.687 \\
+k-NN & none & 32 & n\_neighbors=1, p=2, weights=uniform & 0.656 $\pm$ 0.041 & 0.634 & 0.288 & 0.320 \\
+k-NN & random oversampling & 32 & n\_neighbors=41, p=1, weights=uniform & 0.721 $\pm$ 0.026 & 0.826 & 0.543 & 0.541 \\
+\bottomrule
+\end{tabular}

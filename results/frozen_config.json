@@ -1,0 +1,131 @@
+{
+  "seed": 463,
+  "selection_rule": "highest weighted MCDA score with baseline weights {'performance': 0.35, 'robustness': 0.2, 'stability': 0.1, 'interpretability': 0.15, 'train_cost': 0.05, 'inference_cost': 0.05, 'simplicity': 0.1}; decision threshold 0.5 for every model",
+  "selected_model": "Logistic Regression",
+  "mcda_ranking": [
+    "Logistic Regression",
+    "Random Forest",
+    "AdaBoost",
+    "Gradient Boosting",
+    "Bernoulli NB",
+    "Decision Tree",
+    "k-NN"
+  ],
+  "candidates": {
+    "Logistic Regression": {
+      "file": "q2_Logistic_Regression.joblib",
+      "sha256": "34cd45fc7629abce"
+    },
+    "Bernoulli NB": {
+      "file": "q2_Bernoulli_NB.joblib",
+      "sha256": "8aa93b5dc81d45df"
+    },
+    "k-NN": {
+      "file": "q2_k-NN.joblib",
+      "sha256": "ee24a493184bd0a4"
+    },
+    "Decision Tree": {
+      "file": "q4_Decision_Tree.joblib",
+      "sha256": "9cfa0b678a70d01b"
+    },
+    "Random Forest": {
+      "file": "q4_Random_Forest.joblib",
+      "sha256": "9552c384c6c51d11"
+    },
+    "AdaBoost": {
+      "file": "q4_AdaBoost.joblib",
+      "sha256": "0001e0eb55bf0b08"
+    },
+    "Gradient Boosting": {
+      "file": "q4_Gradient_Boosting.joblib",
+      "sha256": "5bb2a94fb4e6e7d9"
+    }
+  },
+  "q2_best": {
+    "Logistic Regression": {
+      "imbalance": "none",
+      "params": {
+        "clf__C": 0.316228,
+        "clf__l1_ratio": 0.0
+      },
+      "cv_macro_f1": 0.7651040785219726,
+      "val_macro_f1": 0.7820153505156527
+    },
+    "Gaussian NB": {
+      "imbalance": "class_weight",
+      "params": {
+        "clf__var_smoothing": 0.1
+      },
+      "cv_macro_f1": 0.7619704208818348,
+      "val_macro_f1": 0.7248122248122248
+    },
+    "Bernoulli NB": {
+      "imbalance": "none",
+      "params": {
+        "clf__alpha": 1.0,
+        "pre__cont__kb__n_bins": 8
+      },
+      "cv_macro_f1": 0.7848442401755087,
+      "val_macro_f1": 0.733397671753423
+    },
+    "k-NN": {
+      "imbalance": "oversample",
+      "params": {
+        "clf__n_neighbors": 41,
+        "clf__p": 1,
+        "clf__weights": "uniform"
+      },
+      "cv_macro_f1": 0.7212137844932655,
+      "val_macro_f1": 0.6975230603549187
+    },
+    "nb_representation_selected": "Bernoulli NB",
+    "strongest_non_tree": "Logistic Regression"
+  },
+  "q4_best": {
+    "Decision Tree": {
+      "params": {
+        "clf__ccp_alpha": "0.0",
+        "clf__class_weight": "None",
+        "clf__criterion": "gini",
+        "clf__max_depth": "8",
+        "clf__min_samples_leaf": "10"
+      },
+      "sample_weight_balanced": false,
+      "cv_macro_f1": 0.7201912410435777,
+      "val_macro_f1": 0.6902560524122424
+    },
+    "Random Forest": {
+      "params": {
+        "clf__class_weight": "balanced_subsample",
+        "clf__max_depth": "4",
+        "clf__max_features": "0.05",
+        "clf__min_samples_leaf": "3"
+      },
+      "sample_weight_balanced": false,
+      "cv_macro_f1": 0.7783861963409772,
+      "val_macro_f1": 0.7672619047619047
+    },
+    "AdaBoost": {
+      "params": {
+        "clf__estimator": "DecisionTreeClassifier(max_depth=2)",
+        "clf__learning_rate": "1.0",
+        "clf__n_estimators": "100"
+      },
+      "sample_weight_balanced": false,
+      "cv_macro_f1": 0.7917526479893142,
+      "val_macro_f1": 0.7876536716849648
+    },
+    "Gradient Boosting": {
+      "params": {
+        "clf__learning_rate": "0.1",
+        "clf__max_depth": "2",
+        "clf__n_estimators": "200",
+        "clf__subsample": "0.7"
+      },
+      "sample_weight_balanced": true,
+      "cv_macro_f1": 0.7854590589658121,
+      "val_macro_f1": 0.7812587412587413
+    }
+  },
+  "regression_models_file": "q3_models.joblib"
+}

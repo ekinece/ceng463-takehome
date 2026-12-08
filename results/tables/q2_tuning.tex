@@ -1,0 +1,17 @@
+\begin{tabular}{llrlrrrrrr}
+\toprule
+model & imbalance & n\_configs & best\_params & cv\_macro\_f1 & cv\_macro\_f1\_sd & cv\_roc\_auc & cv\_pr\_auc & cv\_recall\_died & search\_s \\
+\midrule
+Logistic Regression & none & 18 & \{'clf\_\_C': np.float64(0.316228), 'clf\_\_l1\_ratio': 0.0\} & 0.765 & 0.041 & 0.897 & 0.707 & 0.492 & 5.883 \\
+Logistic Regression & class weights / equal priors & 18 & \{'clf\_\_C': np.float64(0.316228), 'clf\_\_l1\_ratio': 0.0\} & 0.754 & 0.020 & 0.894 & 0.707 & 0.712 & 0.713 \\
+Logistic Regression & random oversampling (train folds only) & 18 & \{'clf\_\_C': np.float64(0.316228), 'clf\_\_l1\_ratio': 0.0\} & 0.749 & 0.035 & 0.888 & 0.696 & 0.675 & 1.681 \\
+Gaussian NB & none & 10 & \{'clf\_\_var\_smoothing': np.float64(0.01)\} & 0.760 & 0.021 & 0.846 & 0.597 & 0.571 & 0.411 \\
+Gaussian NB & class weights / equal priors & 10 & \{'clf\_\_var\_smoothing': np.float64(0.1)\} & 0.762 & 0.027 & 0.871 & 0.671 & 0.590 & 0.397 \\
+Gaussian NB & random oversampling (train folds only) & 10 & \{'clf\_\_var\_smoothing': np.float64(0.01)\} & 0.757 & 0.027 & 0.846 & 0.584 & 0.571 & 0.457 \\
+Bernoulli NB & none & 18 & \{'clf\_\_alpha': 1.0, 'pre\_\_cont\_\_kb\_\_n\_bins': 8\} & 0.785 & 0.024 & 0.869 & 0.678 & 0.644 & 0.716 \\
+Bernoulli NB & class weights / equal priors & 18 & \{'clf\_\_alpha': 2.0, 'pre\_\_cont\_\_kb\_\_n\_bins': 5\} & 0.772 & 0.017 & 0.868 & 0.672 & 0.663 & 0.731 \\
+Bernoulli NB & random oversampling (train folds only) & 18 & \{'clf\_\_alpha': 5.0, 'pre\_\_cont\_\_kb\_\_n\_bins': 3\} & 0.763 & 0.023 & 0.861 & 0.667 & 0.687 & 0.805 \\
+k-NN & none & 32 & \{'clf\_\_n\_neighbors': 1, 'clf\_\_p': 2, 'clf\_\_weights': 'uniform'\} & 0.656 & 0.041 & 0.634 & 0.288 & 0.320 & 1.350 \\
+k-NN & random oversampling (train folds only) & 32 & \{'clf\_\_n\_neighbors': 41, 'clf\_\_p': 1, 'clf\_\_weights': 'uniform'\} & 0.721 & 0.026 & 0.826 & 0.543 & 0.541 & 1.520 \\
+\bottomrule
+\end{tabular}
